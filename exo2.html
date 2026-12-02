@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 2</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+#container {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+}
+
+th {
+    background: #3498db;
+    color: #fff;
+}
+
+tr:nth-child(even) td {
+    background: #f9f9f9;
+}
+
+th:first-child,
+td:first-child {
+    font-weight: bold;
+    background: #ecf0f1;
+    color: #2c3e50;
+}
+
+#results {
+    list-style: none;
+    background: #fff;
+    padding: 15px 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+#results li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+
+    </style>    
+</head>
+<body>
+
+    <h1>Exercice 2</h1>
+
+    <div id="container"></div>
+
+    <ul id="results"></ul>
+
+    <script>
+        
+const notes = [];
+
+for (let i = 0; i < 20; i++) {
+    notes.push(Math.round(Math.random() * 20));
+}
+
+function DisplayNotes(notes, id) {
+    const table = document.createElement("table");
+    table.border = "1";
+
+    const head = document.createElement("tr");
+
+    ["N", ...notes.map((_, index) => index + 1)].forEach(function (title) {
+        const th = document.createElement("th");
+        th.appendChild(document.createTextNode(title));
+        head.appendChild(th);
+    });
+
+    table.appendChild(head);
+
+        const tr = document.createElement("tr");
+
+    ["Note", ...notes].forEach(function (note) {
+        const td = document.createElement("td");
+        td.appendChild(document.createTextNode(note));
+        tr.appendChild(td);
+
+    });
+    table.appendChild(tr);
+
+    document.getElementById(id).appendChild(table);
+}
+
+function calculateMoy(notes) {
+    let sum = 0;
+
+    notes.forEach(function (n) {
+        sum += n;
+    });
+
+    return sum / notes.length;
+}
+
+const BestNote = Math.max(...notes);
+const WorstNote = Math.min(...notes);
+
+const Above10 = notes.filter(function (n) {
+    return n >= 10;
+}).length;
+
+const EqBestNote = notes.filter(function (n) {
+    return n === BestNote;
+}).length;
+
+function AddLine(text) {
+    const li = document.createElement("li");
+    li.appendChild(document.createTextNode(text));
+
+    document.getElementById("results").appendChild(li);
+}
+
+DisplayNotes(notes, "container");
+
+AddLine("Moyenne : " + calculateMoy(notes).toFixed(2));
+AddLine("Meilleure note : " + BestNote);
+AddLine("Pire note : " + WorstNote);
+AddLine("Nombre de notes supérieures ou égales à 10 : " + Above10);
+AddLine("Nombre de notes égales à la meilleure note : " + EqBestNote);
+    </script>
+</body>
+</html>

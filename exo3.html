@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            max-width: 700px;
+            margin: 30px auto;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: black;
+        }
+
+        p {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input[type="color"] {
+            vertical-align: middle;
+            border: none;
+            width: 40px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            margin: 4px 2px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Exercice 3 : </h2>
+
+    <p id="P1">Paragraphe 1 : Changer la couleur de ce paragraphe.</p>
+    <p id="P2">Paragraphe 2 : Modifier l'alignement de ce paragraphe.</p>
+    <p id="P3">Paragraphe 3 : Masquer et réafficher ce paragraphe.</p>
+
+    <form>
+        <label>Choisir une couleur :</label>
+        <input type="color" id="color">
+        <button type="button" onclick="changeColor()">Changer couleur</button>
+
+        <br><br>
+
+        <button type="button" onclick="center()">Centrer</button>
+        <button type="button" onclick="resetAlign()">Réinitialiser</button>
+
+        <br><br>
+
+        <button type="button" onclick="hideP3()">Masquer</button>
+        <button type="button" onclick="showP3()">Réafficher</button>
+    </form>
+
+    <script>
+        function changeColor() {
+            const color = document.getElementById("color").value;
+            document.getElementById("P1").style.color = color;
+        }
+
+        function center() {
+            document.getElementById("P2").style.textAlign = "center";
+        }
+
+        function resetAlign() {
+            document.getElementById("P2").style.textAlign = "left";
+        }
+
+        function hideP3() {
+            document.getElementById("P3").style.display = "none";
+        }
+
+        function showP3() {
+            document.getElementById("P3").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
